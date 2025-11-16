@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetalPerfection</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    /* Header */
+    header {
+      background: #fff;
+      padding: 20px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #e91e63;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #e91e63;
+    }
+    /* Hero Section */
+    .hero {
+      /* Use a high‑quality bouquet photo from Wikimedia Commons for the hero background */
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/72/Flower_Bouquet.jpg');
+      height: 90vh;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 80px; /* offset for fixed header */
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+    .hero-content {
+      text-align: center;
+      color: #fff;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .btn {
+      background: #e91e63;
+      color: #fff;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #d81b60;
+    }
+    /* Sections */
+    section {
+      padding: 60px 0;
+    }
+    .about {
+      background: #fff;
+    }
+    .about h2, .products h2, .contact h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      color: #e91e63;
+    }
+    .about p {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #555;
+    }
+    .products {
+      background: #f9f9f9;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .product-item {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      max-width: 300px;
+      flex: 1 1 calc(33.333% - 40px);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-item h3 {
+      color: #e91e63;
+      padding: 15px;
+    }
+    .product-item p {
+      padding: 0 15px 15px;
+      color: #555;
+      flex-grow: 1;
+    }
+    .contact {
+      background: #fff;
+    }
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+    .contact-details div {
+      flex: 1 1 200px;
+      max-width: 300px;
+      text-align: center;
+    }
+    .contact-details h3 {
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+    .contact-details p {
+      color: #555;
+    }
+    /* Footer */
+    footer {
+      background: #e91e63;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      nav ul li {
+        margin-left: 10px;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .product-item {
+        flex: 1 1 calc(50% - 40px);
+      }
+    }
+    @media (max-width: 500px) {
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin: 10px 0;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .product-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">PetalPerfection</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Welcome to PetalPerfection</h1>
+    <p>Bringing nature's beauty into your life</p>
+    <a href="#products" class="btn">Shop Now</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>About Us</h2>
+  <p>At PetalPerfection, we are passionate about creating stunning floral arrangements that elevate every occasion. Our skilled florists handcraft each bouquet using the freshest blooms to ensure beauty and longevity. Whether you're celebrating a special milestone or simply brightening someone's day, our flowers will make it memorable.</p>
+  <p>We offer personalized service to cater to your unique style and preferences. Discover the perfect expression of love, gratitude, or celebration with our curated selection of bouquets and floral designs.</p>
+</section>
+
+<section id="products" class="products">
+  <h2>Our Products</h2>
+  <div class="product-grid">
+    <div class="product-item">
+      <!-- Pastel rose bouquet from Wikimedia Commons -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Pastel_rose_bouquet_(Unsplash).jpg/960px-Pastel_rose_bouquet_(Unsplash).jpg" alt="Roses Bouquet">
+      <h3>Roses Bouquet</h3>
+      <p>Classic and romantic roses, elegantly arranged in soft pastel hues to convey love and passion.</p>
+    </div>
+    <div class="product-item">
+      <!-- White and red tulip bouquet from Wikimedia Commons -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/White_and_red_tulip_bouquet_(Unsplash).jpg/960px-White_and_red_tulip_bouquet_(Unsplash).jpg" alt="Tulip Delight">
+      <h3>Tulip Delight</h3>
+      <p>Bright and cheerful tulips in contrasting red and white tones, perfect for celebrations and smiles.</p>
+    </div>
+    <div class="product-item">
+      <!-- Use the bouquet image from Wikimedia Commons for the wedding bouquet -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Flower_Bouquet.jpg" alt="Wedding Elegance">
+      <h3>Wedding Elegance</h3>
+      <p>Exquisite bouquets designed to complement your special day with timeless elegance.</p>
+    </div>
+    <div class="product-item">
+      <!-- Decorative sunflower pattern generated for the Sunny Sunflowers product -->
+      <img src="sunflower-pattern.png" alt="Sunny Sunflowers">
+      <h3>Sunny Sunflowers</h3>
+      <p>Vibrant sunflowers that bring warmth and joy to any space or occasion.</p>
+    </div>
+    <div class="product-item">
+      <!-- Decorative orchid pattern generated for the Orchid Grace product -->
+      <img src="orchid-pattern.png" alt="Orchid Grace">
+      <h3>Orchid Grace</h3>
+      <p>Elegant orchids arranged with care, embodying sophistication and beauty.</p>
+    </div>
+    <div class="product-item">
+      <!-- Decorative seasonal pattern generated for the Seasonal Mix product -->
+      <img src="seasonal-pattern.png" alt="Seasonal Mix">
+      <h3>Seasonal Mix</h3>
+      <p>A curated selection of seasonal blooms artfully combined for a unique arrangement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-details">
+    <div>
+      <h3>Visit Us</h3>
+      <p>123 Blossom Street<br>Thibodaux, LA</p>
+    </div>
+    <div>
+      <h3>Call Us</h3>
+      <p>Phone: (123) 456-7890<br>Fax: (123) 555-1234</p>
+    </div>
+    <div>
+      <h3>Email Us</h3>
+      <p>info@petalperfection.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 PetalPerfection. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
